@@ -10,7 +10,7 @@ original DNS response.
 
 import time
 from dataclasses import dataclass
-from dns_packet import DNSPacket
+from dnsserver.packet import DNSPacket
 
 
 @dataclass

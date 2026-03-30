@@ -12,7 +12,7 @@ vs our simple "forwarder".
 
 import socket
 import struct
-from dns_packet import (
+from dnsserver.packet import (
     DNSPacket, DNSHeader, DNSQuestion, DNSRecord,
     QType, QClass, RCode, build_query, encode_name,
 )
@@ -74,7 +74,7 @@ def extract_nameserver_names(response: DNSPacket) -> list[str]:
     names = []
     for record in response.authorities:
         if record.rtype == QType.NS:
-            from dns_packet import decode_name
+            from dnsserver.packet import decode_name
             name, _ = decode_name(record.rdata, 0)
             names.append(name)
     return names

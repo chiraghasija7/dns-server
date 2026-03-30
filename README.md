@@ -17,7 +17,7 @@ A DNS server built from scratch in Python — parsing raw bytes, handling the fu
 
 ```bash
 # Start the DNS server (listens on 127.0.0.1:2053)
-python3 server.py
+python3 -m dnsserver.server
 
 # Test it
 dig @127.0.0.1 -p 2053 hello.local    # Local zone record
@@ -28,15 +28,21 @@ dig @127.0.0.1 -p 2053 blocked.test   # Blocked → 0.0.0.0
 ## Project Structure
 
 ```
-dns_packet.py      DNS protocol: header, question, record parsing & building
-server.py          Main DNS server — local zones, caching, blocking, forwarding
-cache.py           TTL-aware response cache with LRU eviction
-blocklist.py       Domain blocking (exact + wildcard matching)
-blocklist.txt      Configurable block rules (ads, trackers, malware)
-stats.py           Query statistics tracker
-resolver.py        Recursive resolver — walks root → TLD → authoritative
-tiered_cache.py    Simulation of Cloudflare-scale tiered caching
-demo1_parse.py     Demo: send a raw DNS query and parse the response
+dns-server/
+├── dnsserver/              # Core DNS package
+│   ├── __init__.py         # Package exports
+│   ├── packet.py           # DNS protocol: header, question, record parsing & building
+│   ├── server.py           # Main server — local zones, caching, blocking, forwarding
+│   ├── resolver.py         # Recursive resolver — walks root → TLD → authoritative
+│   ├── cache.py            # TTL-aware response cache with LRU eviction
+│   ├── blocklist.py        # Domain blocking (exact + wildcard matching)
+│   ├── stats.py            # Query statistics tracker
+│   └── tiered_cache.py     # Simulation of Cloudflare-scale tiered caching
+├── config/
+│   └── blocklist.txt       # Configurable block rules (ads, trackers, malware)
+├── examples/
+│   └── parse_demo.py       # Demo: send a raw DNS query and parse the response
+└── README.md
 ```
 
 ## How It Works
@@ -71,7 +77,7 @@ Client query (dig, browser, etc.)
 
 ```bash
 # Watch the resolver walk the DNS tree (root → TLD → authoritative)
-python3 resolver.py google.com github.com
+python3 -m dnsserver.resolver google.com github.com
 ```
 
 ## Requirements

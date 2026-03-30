@@ -7,7 +7,7 @@ bytes of the response.
 """
 
 import socket
-from dns_packet import build_query, DNSPacket, QType
+from dnsserver.packet import build_query, DNSPacket, QType
 
 def query_dns(domain: str, qtype: int = QType.A, server: str = "8.8.8.8"):
     """Send a DNS query and return the parsed response."""

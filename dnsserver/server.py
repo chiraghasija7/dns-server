@@ -15,10 +15,10 @@ How it works:
 import socket
 import struct
 import time
-from blocklist import BlockList
-from cache import DNSCache
-from stats import Stats
-from dns_packet import (
+from dnsserver.blocklist import BlockList
+from dnsserver.cache import DNSCache
+from dnsserver.stats import Stats
+from dnsserver.packet import (
     DNSPacket, DNSHeader, DNSQuestion, DNSRecord,
     QType, QClass, RCode, encode_name,
 )
@@ -49,7 +49,9 @@ def ip_to_bytes(ip: str) -> bytes:
 def load_zone():
     """Load our local DNS zone with some example records."""
     # Load blocklist
-    blocklist.load_from_file("blocklist.txt")
+    import os
+    config_path = os.path.join(os.path.dirname(__file__), "..", "config", "blocklist.txt")
+    blocklist.load_from_file(config_path)
     print(f"Block list: {blocklist}\n")
 
     # Our custom domains — this is what makes it YOUR DNS server!
