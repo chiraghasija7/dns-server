@@ -1,0 +1,26 @@
+# DNS Block List
+# Lines starting with # are comments
+# Use *. prefix for wildcard blocking
+
+# --- Ad networks ---
+*.doubleclick.net
+*.googlesyndication.com
+*.googleadservices.com
+ads.example.com
+
+# --- Trackers ---
+*.tracking.com
+*.analytics.spam.com
+
+# --- Social media (example: focus mode!) ---
+# Uncomment these to block social media:
+# facebook.com
+# *.facebook.com
+# instagram.com
+# *.instagram.com
+# tiktok.com
+# *.tiktok.com
+
+# --- Test domain ---
+blocked.test
+*.malware.test
